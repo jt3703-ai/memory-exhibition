@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My College Memory Universe</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"><div class="nebula nebula-one"></div><div class="nebula nebula-two"></div><div class="stars"></div></div>
+  <main>
+    <section id="entrance" class="scene active" aria-labelledby="entrance-title">
+      <div class="entrance-orb orb orb-pink" aria-hidden="true"></div><div class="entrance-orb orb orb-gold" aria-hidden="true"></div><div class="entrance-orb orb orb-blue" aria-hidden="true"></div><div class="entrance-orb orb orb-violet" aria-hidden="true"></div><div class="entrance-orb orb orb-small" aria-hidden="true"></div>
+      <div class="entrance-content"><p class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</p><h1 id="entrance-title">My College<br><em>Memory Universe</em></h1><div class="title-sparkle">✦</div><p class="subtitle">A world of your college memories.</p><button class="primary" id="enter-button">Enter Memory World <span>✧</span></button><p class="credits">A PROJECT BY JIANYAO TANG &amp; WANXUAN YAN</p></div>
+      <svg class="campus-silhouette" viewBox="0 0 900 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M0 165h900M135 165V92h125v73M160 92V73h75v19M295 165V81h310v84M275 81l175-62 175 62M320 81v84m52-84v84m52-84v84m52-84v84m52-84v84m52-84v84M335 165v-16h230v16M395 81v-9h110v9M640 165V92h125v73M665 92V73h75v19M160 115h17m18 0h17m18 0h17m-87 22h17m18 0h17m18 0h17m433-22h17m18 0h17m18 0h17m-87 22h17m18 0h17m18 0h17" />
+      </svg>
+      <div class="corner-note">A SPACE TO REMEMBER <span>✦</span> A SPACE TO BECOME</div>
+    </section>
+    <section id="world" class="scene" aria-label="Memory world" aria-hidden="true">
+      <header class="world-header"><button class="wordmark" id="home-button">✧ <span>My College Memory Universe</span></button><div class="world-heading"><span class="world-dot"></span> YOUR COLLEGE MEMORY WORLD</div><button id="edit-world" class="subtle-button">✧ &nbsp; Edit My Universe</button></header>
+      <div id="galaxy-ambience" aria-hidden="true"></div>
+      <div id="orb-field" class="orb-field" aria-label="Your memories">
+        <svg id="constellation" aria-hidden="true"></svg>
+      </div>
+      <div id="cluster-controls" class="cluster-controls" aria-label="Memory groups"></div>
+      <div class="cluster-navigation"><button type="button" id="back-universe" class="subtle-button" hidden>← All groups</button><span id="cluster-caption" aria-live="polite">Your memories, one universe</span></div>
+      <div id="world-empty" class="world-empty"><span>✧</span><h2>A universe of your own.</h2><p>Every campus moment begins with a little light.</p></div>
+      <div class="world-footer"><div class="world-caption"><span>✦</span><div><strong id="memory-count">YOUR WORLD IS WAITING</strong><small id="world-hint">Add a moment from your college years to begin.</small></div></div><button class="primary create-button" id="create-button"><span>＋</span> Create a Memory</button></div>
+      <aside id="constellation-panel" class="constellation-panel" aria-label="Edit universe" hidden>
+        <div class="constellation-heading"><span>✧</span><div><strong>Shape your universe</strong><small>Arrange memories and make connections.</small></div></div>
+        <p id="selection-hint" class="selection-hint" aria-live="polite">Select an orb to edit it. Select two to connect them.</p>
+        <div class="constellation-actions"><button id="edit-selected-memory" class="subtle-button" type="button">Edit memory</button><button id="toggle-connection" class="subtle-button" type="button">Remove connection</button></div>
+        <p id="connection-status" class="connection-status" aria-live="polite"></p>
+        <div class="group-manager">
+          <div class="group-manager-heading"><strong>Your groups</strong><span>Up to 8</span></div>
+          <p>Rename or remove a group, or add your own. Dashed stars are guides. Connect memories to create Echo paths.</p>
+          <div id="group-list" class="group-list"></div>
+          <div class="group-add"><label class="visually-hidden" for="group-name">New group name</label><input id="group-name" maxlength="60" placeholder="New group name"><button id="add-group" class="subtle-button" type="button">Add</button></div>
+          <p id="group-status" class="connection-status" role="status"></p>
+        </div>
+      </aside>
+      <div id="echo-hud" class="echo-hud" hidden><span class="echo-symbol">✧</span><div><small>MEMORY ECHO</small><strong id="echo-title"></strong><span>Follow the light to another memory.</span></div><button id="open-echo-memory" class="subtle-button" type="button">Open memory</button><button id="clear-echo" class="echo-close" type="button" aria-label="Close memory echo">×</button></div>
+      <div id="edit-bar" class="edit-bar" hidden><span>✥</span><p><strong>Make this space yours.</strong> Drag to move. Select two orbs to connect them.</p><button id="save-world" class="primary">Save arrangement</button></div>
+    </section>
+  </main>
+  <div id="editor-overlay" class="overlay" hidden><div class="dialog editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-title"><button class="close" id="close-editor" aria-label="Close">×</button><div class="editor-visual"><p class="eyebrow">A LITTLE PIECE OF YOUR WORLD</p><div id="preview-orb" class="orb preview-orb"><div class="orb-glint"></div></div><p class="preview-caption">YOUR MEMORY, IN ITS OWN LIGHT</p></div><div class="editor-content"><p class="eyebrow" id="editor-kicker">A NEW MEMORY</p><h2 id="editor-title">Capture a little light.</h2><p class="dialog-intro">Give a moment from college a place in your world.</p><form id="memory-form"><label class="upload" for="media"><span>＋</span><span id="upload-label">Choose a photo, video or audio</span><input type="file" id="media" accept="image/*,video/*,audio/*"></label><div class="short-fields"><label>Title <span>optional</span><input id="title" maxlength="80" placeholder="A moment from college"></label><label>Date <span>optional</span><input id="date" type="date"></label></div><label>Memory group <span>choose a chapter</span><select id="year"><option value="">Unassigned</option></select></label><label>Description <span>optional</span><textarea id="description" rows="2" maxlength="300" placeholder="A place, a person, a moment..."></textarea></label><div class="custom-label">MAKE IT FEEL LIKE YOURS <span>✧</span></div><label>Feeling <span>optional · suggests a color</span><select id="emotion"><option value="">Choose a feeling (optional)</option><option value="joy">Joy</option><option value="love">Love</option><option value="calm">Calm</option><option value="nostalgia">Nostalgia</option><option value="hope">Hope</option></select></label><fieldset><legend>Color <span>Choose your own if you prefer</span></legend><div class="color-options" id="color-options"><label><input type="radio" name="color" value="#f48db6" checked><i style="--swatch:#f48db6"></i><span>Rose</span></label><label><input type="radio" name="color" value="#f3b967"><i style="--swatch:#f3b967"></i><span>Gold</span></label><label><input type="radio" name="color" value="#b5df8a"><i style="--swatch:#b5df8a"></i><span>Green</span></label><label><input type="radio" name="color" value="#78d4d8"><i style="--swatch:#78d4d8"></i><span>Aqua</span></label><label><input type="radio" name="color" value="#8da9ff"><i style="--swatch:#8da9ff"></i><span>Blue</span></label><label><input type="radio" name="color" value="#bd9af2"><i style="--swatch:#bd9af2"></i><span>Violet</span></label></div></fieldset><details class="orb-advanced"><summary>More options <span>optional</span></summary><label class="intensity-label">Emotion intensity <span>Adds a little softness to the image</span><input id="intensity" type="range" min="1" max="5" value="3"></label></details><div class="range-row"><label>Size <span>Importance</span><input id="size" type="range" min="1" max="5" value="3"></label><label>Clarity <span>Softens the image in your orb</span><input id="clarity" type="range" min="1" max="5" value="4"></label></div><p id="form-message" class="form-message" role="status"></p><div class="editor-actions"><button type="button" id="delete-memory" class="delete-button" hidden>Delete memory</button><button type="submit" class="primary" id="save-memory">Save Memory &nbsp; ✦</button></div></form></div></div></div>
+  <div id="explore-overlay" class="overlay" hidden><div class="dialog explore-dialog" role="dialog" aria-modal="true" aria-labelledby="explore-title"><button class="close" id="close-explore" aria-label="Close memory">×</button><div id="explore-media" class="explore-media"></div><div class="explore-copy"><p class="eyebrow">A MOMENT FROM YOUR COLLEGE YEARS</p><h2 id="explore-title"></h2><p id="explore-date" class="explore-date"></p><p class="memory-details"><span id="explore-year"></span><span id="explore-emotion"></span><span id="explore-clarity"></span></p><p id="explore-description"></p><div class="explore-actions"><button class="subtle-button" id="back-to-world">Back to cluster</button><button class="subtle-button" id="explore-universe">All groups</button></div></div></div></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body></html>
